@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="myFunction()">Product Details</button>
+    <p id="demo"></p>
+    <script>
+        function myFunction(){
+            let item ={
+                itemName : "bag",
+                isDelivered : true ,
+                daysSinceDelivery: 3
+            }
+
+        
+         const message = (item.isDelivered && item.daysSinceDelivery <= 7)
+        ? "Eligible for Return"
+        : "Return Period Expired";
+
+    
+    document.getElementById("demo").textContent = message;
+
+
+    const hasItemName = "itemName" in item;
+    console.log("itemName exists:", hasItemName);
+
+  
+    delete item.daysSinceDelivery;
+
+    console.log(item); 
+}
+    </script>
+</body>
+</html>
